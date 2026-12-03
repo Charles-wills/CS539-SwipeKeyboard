@@ -58,12 +58,12 @@ class DilatedConvBlock1d(nn.Module):
     NORM = 2
     GLU_REDUCTION = 2
 
-    def __init__(self, dilation, channels, kernel_size, stride, expansion_factor, epsilon, se_width):
+    def __init__(self, dilation, channels, kernel_size, stride, expansion_factor, epsilon, se_width, feature_channels=None):
         super().__init__()
 
         self.block = nn.Sequential(
             nn.Conv1d(
-                in_channels=channels,
+                in_channels= feature_channels or channels,
                 out_channels=channels,
                 kernel_size=kernel_size,
                 stride=stride,
@@ -110,9 +110,10 @@ class TCN(nn.Module):
     CHANNEL_DIM = 1
     SPATIAL_DIM = 2
     
-    def __init__(self, dilations, **block_args):
+    def __init__(self, dilations, feature_channels, **block_args):
         super().__init__()
-        blocks = [DilatedConvBlock1d(dilation=dilation, **block_args) for dilation in dilations]
+        first_block = [DilatedConvBlock1d(dilation=dilations[0], feature_channels=feature_channels, **block_args)]
+        blocks =  first_block + [DilatedConvBlock1d(dilation=dilation, **block_args) for dilation in dilations[1:]]
 
         self.blocks = nn.Sequential(*blocks)
 
