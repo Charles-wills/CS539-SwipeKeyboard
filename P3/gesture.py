@@ -1,5 +1,86 @@
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
+
+import math
+
+X = 0
+Y = 1
+
+def _sg_kernel(start, end, order):
+    return torch.linalg.pinv(
+        (
+            torch.arange(
+                start=start,
+                end=end
+            ).unsqueeze(0) ** 
+            torch.arange(order)
+        ).T
+    )
+
+def _speed(v, channel_dim):
+    return torch.linalg.norm(v, ord=2, dim=channel_dim)
+
+class SavitskyGolayAlignEdges1D(nn.Module):
+    def __init__(self, window, order):
+        super().__init__()
+
+        self.cut = window * 2+1
+
+        self.register_buffer(
+            "left", 
+            torch.stack([_sg_kernel(-w, self.cut-w, order) for w in range(window)], dim=0)
+        )
+        self.register_buffer(
+            "right", 
+            torch.stack([_sg_kernel(w-self.cut+1, w+1, order) for w in reversed(range(window))],dim=0)
+        )
+
+    def forward(self, y):
+        return (
+            torch.einsum("wox,bcx -> bcwo", self.left, y[..., :self.cut]),
+            torch.einsum("wox,bcx -> bcwo", self.right, y[..., -self.cut:])
+        )
+
+class SavitskyGolayConv1D(nn.Module):
+    def __init__(self, window, order, edges):
+        super().__init__()
+
+        self.edges = edges(window, order)
+
+        self.register_buffer("kernel", _sg_kernel(-window, window+1, order))
+        self.register_buffer("orders", torch.tensor([math.factorial(o) for o in range(self.order)]))
+
+    def forward(self, y):
+        c, order = y.shape[1], self.orders.numel()
+        left, right = self.edges(y)
+
+        kernel = self.kernel.unsqueeze(0).expand(c, -1, -1).reshape(c * order, 1, -1)
+        interior = F.conv1D(y, kernel, groups=c).reshape(y.shape[0], c, order, -1).transpose(-1,-2)
+        
+        beta = torch.cat([left, interior, right], dim=-2)
+
+        return beta * self.orders
+
+class Curvature(nn.Module):
+    BATCH_DIM = 0
+    CHANNEL_DIM = 2
+    SPATIAL_DIM = 1
+
+    def __init__(self, sg, clamp):
+        super().__init__()
+
+        self.sg = sg
+        self.clamp = clamp
+
+    def curvature(self, v):
+        return self.sg(
+            torch.atan2(
+                v[..., Y],
+                v[..., X]
+            ).squeeze(1)
+        )
+
 
 class GRN(nn.Module):
     def __init__(self, channels, epsilon, ord, spatial_dim, channel_dim):
