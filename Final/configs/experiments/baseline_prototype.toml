@@ -1,0 +1,13 @@
+entry = "prototype"
+question = "How much does the CTC + lexicon architecture beat a closed-vocabulary word classifier?"
+change = "The Colab prototype's 1D-CNN classifier over the 10k most frequent training words, on the cached resampled (x, y); out-of-vocabulary test words count as misses"
+training = "Yes: the small classifier (10 epochs)"
+cost = "~1 h on MPS"
+
+[params]
+# the prototype's own settings (legacy/prototype/ece539project.py)
+lr = 3e-3
+batch_size = 64
+epochs = 10
+vocab_size = 10000          # its stated "10k-word vocabulary"
+eval_batch_size = 4096      # bookkeeping

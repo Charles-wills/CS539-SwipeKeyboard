@@ -1,0 +1,9 @@
+entry = "decoder_ablation"
+question = "What does the ranking loss add?"
+change = "rank_weight = 0; 50 epochs. The Equation 3 scorer stays at its initial (0.30, 0.025, 1.80), since only the ranking loss trains it (as in Table 6)"
+training = "Yes: a decoder (50 epochs)"
+cost = "~6 h on MPS"
+
+[overrides.decoder.train]
+epochs = 50
+rank_weight = 0.0

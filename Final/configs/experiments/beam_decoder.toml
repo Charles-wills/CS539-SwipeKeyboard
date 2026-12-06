@@ -1,0 +1,9 @@
+entry = "decode"
+question = "What does the DFSMN decoder add over the encoder alone?"
+change = "Main encoder + decoder, beam search with the decoder's learned (γ, λ_f, β)"
+training = "The main decoder (swipe train-decoder)"
+cost = "~10 min on MPS"
+
+[params]
+greedy = false
+modes = ["encoder", "encoder_decoder"]

@@ -1,0 +1,9 @@
+entry = "decoder_ablation"
+question = "What does the CR-CTC consistency loss add?"
+change = "cr_weight = 0 (one view per swipe instead of two noised ones); 50 epochs"
+training = "Yes: a decoder (50 epochs)"
+cost = "~8 h on MPS"
+
+[overrides.decoder.train]
+epochs = 50
+cr_weight = 0.0

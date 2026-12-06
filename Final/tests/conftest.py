@@ -12,13 +12,7 @@ os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 import pytest
 import torch
 
-from locations import CACHE, CHECKPOINTS, LM_CHECKPOINT, NOTEBOOK, P3_CONTEXT_LM
-
-
-def need(*paths):
-    missing = [str(p) for p in paths if not os.path.exists(p)]
-    if missing:
-        pytest.skip(f"needs {', '.join(missing)}")
+from locations import CACHE, CHECKPOINTS, LM_CHECKPOINT, NOTEBOOK, P3_CONTEXT_LM, need
 
 
 @pytest.fixture(scope="session")

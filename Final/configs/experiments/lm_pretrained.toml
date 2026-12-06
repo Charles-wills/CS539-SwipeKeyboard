@@ -1,0 +1,8 @@
+entry = "fusion"
+question = "Does fine-tuning DistilGPT2 on Swipe-1 sentences help the reranking?"
+change = "As lm_fusion, with the pretrained DistilGPT2 (α re-tuned on validation)"
+training = "No"
+cost = "~1-2 h per swipe decoder"
+
+[params]
+lm = "pretrained"

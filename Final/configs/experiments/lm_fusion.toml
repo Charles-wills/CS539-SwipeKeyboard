@@ -1,0 +1,8 @@
+entry = "fusion"
+question = "What does sentence context add? (the full system)"
+change = "Fine-tuned DistilGPT2 reranks the beam's top-10: α tuned on validation, versus α = 1 (no LM) and α = 0 (LM only), for each trained swipe decoder"
+training = "The main LM (swipe train-lm)"
+cost = "~1-2 h per swipe decoder (LM scoring of validation and test)"
+
+[params]
+lm = "fine-tuned"

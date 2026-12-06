@@ -1,0 +1,9 @@
+entry = "beam_width_sweep"
+question = "How does accuracy trade off against the beam width?"
+change = "Beam width W in {10, 25, 50, 100, 200, 400} (paper Table 14 used 10, 100 and 400); pruning and scoring stay at Table 13's"
+training = "No"
+cost = "~30 min on MPS"
+
+[params]
+widths = [10, 25, 50, 100, 200, 400]
+modes = ["encoder", "encoder_decoder"]   # encoder + decoder runs once a decoder is trained

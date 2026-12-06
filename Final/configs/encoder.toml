@@ -1,5 +1,9 @@
 # The gesture encoder: model.ipynb cells 13 (model), 16 (training, co-augmentation).
 
+# Input features. "sg": FeatureProjection's 8 Savitzky-Golay features (the model). "raw": the raw-(x, y) ablation,
+# not in model.ipynb (RawFeatures; the TCN's feature_channels becomes 2).
+features = "sg"
+
 # ---------------------------------------------------------------------------------------- model (cell 13, CONFIG)
 # TRUNK = 128 (backbone width), HEAD_WIDTH = 256 (width after the 2x adapter),
 # SPATIAL_RESOLUTION = 8 (N, so c_t has N² = 64 coefficients)

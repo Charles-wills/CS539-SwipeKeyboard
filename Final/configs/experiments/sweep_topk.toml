@@ -1,0 +1,9 @@
+entry = "fusion"
+question = "How many beam candidates should the language model see?"
+change = "The beam's top-k handed to the LM for k in {3, 5, 10, 20}, α re-tuned on validation for each k (one top-20 export, scored once)"
+training = "No (the main LM)"
+cost = "~2-3 h"
+
+[params]
+lm = "fine-tuned"
+top_ks = [3, 5, 10, 20]

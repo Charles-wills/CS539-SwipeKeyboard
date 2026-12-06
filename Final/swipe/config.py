@@ -73,18 +73,19 @@ def set_value(config, dotted, value):
 
 def load_config(overrides=(), dry_run=False, experiment=None, config_dir=None):
     """
-        The full configuration tree {namespace: {...}}: the defaults, then dry_run.toml (with dry_run), then the
-        experiment's [overrides] (with experiment, a name or a loaded experiment dict), then the --set overrides.
+        The full configuration tree {namespace: {...}}: the defaults, then the experiment's [overrides] (with
+        experiment, a name or a loaded experiment dict), then dry_run.toml (with dry_run: a dry run stays small
+        even for an experiment that sets 60 epochs), then the --set overrides.
     """
     config = {name: load_file(name, config_dir) for name in NAMESPACES}
     config["dry_run"] = bool(dry_run)
 
-    if dry_run:
-        merge(config, load_file("dry_run", config_dir))
-
     if experiment is not None:
         spec = load_experiment(experiment) if isinstance(experiment, str) else experiment
         merge(config, spec.get("overrides", {}))
+
+    if dry_run:
+        merge(config, load_file("dry_run", config_dir))
 
     for item in overrides:
         key, sep, raw = item.partition("=")

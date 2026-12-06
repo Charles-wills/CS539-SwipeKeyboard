@@ -1,0 +1,8 @@
+entry = "encoder_ablation"
+question = "Matched control for the encoder ablations: the full encoder at the ablation budget"
+change = "Full encoder configuration trained for 60 epochs (the paper's ablation budget, Table 5)"
+training = "Yes: an encoder (60 epochs)"
+cost = "~13 h on MPS"
+
+[overrides.encoder.train]
+epochs = 60

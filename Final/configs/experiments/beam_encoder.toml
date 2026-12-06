@@ -1,0 +1,9 @@
+entry = "decode"
+question = "Encoder-only trie beam search (paper Table 3, first row)"
+change = "Main encoder, trie beam search with the Table 13 scoring (γ, λ_f, β) = (0.105, 0.050, 2.488)"
+training = "No: the main encoder"
+cost = "~10 min on MPS"
+
+[params]
+greedy = false
+modes = ["encoder"]

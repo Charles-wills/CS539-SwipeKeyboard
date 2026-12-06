@@ -1,0 +1,9 @@
+entry = "decode"
+question = "What do the lexicon and the beam search add over best-path decoding?"
+change = "Encoder-only greedy CTC (argmax per frame, merge repeats, drop blanks), no lexicon; top-1 only"
+training = "No: the main encoder"
+cost = "<5 min"
+
+[params]
+greedy = true
+modes = []

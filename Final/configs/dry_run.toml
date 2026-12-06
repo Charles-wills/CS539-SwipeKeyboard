@@ -14,16 +14,19 @@ rerank = 2000
 [encoder.train]
 epochs = 2
 resume = false
+log_every = 5                        # dry runs only: a few points per curve, for `swipe plot`
 
 [decoder.train]
 epochs = 2
 resume = false
+log_every = 2
 # dry runs only: the gate (val CTC < 0.205) cannot open in two epochs, so open it at once to exercise ranking
 rank_gate = inf
 
 [lm.train]
 epochs = 1
 resume = false
+log_every = 10
 
 [lm.eval]
 max_sentences = 100

@@ -1,0 +1,18 @@
+entry = "shark2"
+question = "How far does training-free template matching get?"
+change = "No learned model: SHARK²-style shape + location channels against ideal key-centre templates of every lexicon word, plus the frequency prior"
+training = "No; (σ_s, σ_l, λ_f) chosen on validation"
+cost = "~0.5 h on MPS"
+
+[params]
+# ours, not from the paper or model.ipynb (SHARK² itself does not fix them for this keyboard)
+points = 64                 # resampled points per trajectory, as the encoder's T_IN
+candidates = 2000           # templates compared per swipe after start/end pruning
+aspect = 2.383              # canvas width / height, the swipe-1 train median (configs/demo.toml): x stretched to physical units
+batch_size = 32
+val_swipes = 5000           # validation swipes used to choose (σ_s, σ_l, λ_f)
+
+[params.grid]
+sigma_shape = [0.02, 0.05, 0.1, 0.2, 0.4]
+sigma_location = [0, 0.05, 0.1, 0.2, 0.4]   # 0: location channel off
+freq_weight = [0.0, 0.005, 0.01, 0.02, 0.05]

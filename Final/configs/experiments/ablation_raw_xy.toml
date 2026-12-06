@@ -1,0 +1,11 @@
+entry = "encoder_ablation"
+question = "Do the Savitzky-Golay derivatives and curvature help over raw (x, y)?"
+change = "The TCN sees raw (x, y) (2 channels) instead of the 8 SG features; 60 epochs; compare with ablation_encoder_control60"
+training = "Yes: an encoder (60 epochs)"
+cost = "~13 h on MPS"
+
+[overrides.encoder]
+features = "raw"
+
+[overrides.encoder.train]
+epochs = 60

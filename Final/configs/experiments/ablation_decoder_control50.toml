@@ -1,0 +1,8 @@
+entry = "decoder_ablation"
+question = "Matched control for the decoder ablations: the full decoder loss at the ablation budget"
+change = "Full decoder loss (0.3 CTC + 5.0 rank + 0.1 CR) for 50 epochs (the paper's ablation budget, Table 6), on the main encoder"
+training = "Yes: a decoder (50 epochs)"
+cost = "~10 h on MPS"
+
+[overrides.decoder.train]
+epochs = 50

@@ -4,7 +4,7 @@ import math
 import pytest
 
 from notebook_ref import plain
-from swipe.config import load_config, parse_value
+from swipe.config import list_experiments, load_config, load_experiment, parse_value
 
 
 def test_defaults_equal_the_notebook(nb):
@@ -51,3 +51,23 @@ def test_set_overrides():
         with pytest.raises(KeyError):
             load_config([bad])
 
+
+
+def test_every_experiment_config_is_valid():
+    names = list_experiments()
+    assert len(names) == 15
+
+    for name in names:
+        spec = load_experiment(name)
+        assert {"entry", "question", "change", "training", "cost"} <= set(spec), name
+        load_config(experiment=spec)            # its overrides name existing keys
+        load_config(experiment=spec, dry_run=True)
+
+
+def test_dry_run_wins_over_experiment_budgets():
+    """An ablation sets 60 or 50 epochs; with --dry-run it trains for the dry run's 2, and --set beats both."""
+    assert load_config(experiment="ablation_raw_xy")["encoder"]["train"]["epochs"] == 60
+    config = load_config(dry_run=True, experiment="ablation_raw_xy")
+    assert config["encoder"]["train"]["epochs"] == 2 and config["encoder"]["features"] == "raw"
+    config = load_config(["decoder.train.epochs=1"], dry_run=True, experiment="ablation_no_rank")
+    assert config["decoder"]["train"]["epochs"] == 1 and config["decoder"]["train"]["rank_weight"] == 0
