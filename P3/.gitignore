@@ -1,0 +1,3 @@
+# written by model.ipynb: preprocessed swipe tensors (~500 MB) and training checkpoints
+cache/
+checkpoints/
