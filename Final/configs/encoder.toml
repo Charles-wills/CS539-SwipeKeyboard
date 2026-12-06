@@ -1,0 +1,63 @@
+# The gesture encoder: model.ipynb cells 13 (model), 16 (training, co-augmentation).
+
+# ---------------------------------------------------------------------------------------- model (cell 13, CONFIG)
+# TRUNK = 128 (backbone width), HEAD_WIDTH = 256 (width after the 2x adapter),
+# SPATIAL_RESOLUTION = 8 (N, so c_t has N² = 64 coefficients)
+[model.FeatureProjection]
+window = 3                           # 7-tap Savitzky-Golay filter
+degree = 2
+clamp = 2.0
+
+[model.TCN]
+feature_channels = 8                 # FeatureProjection.OUT_CHANNELS
+channels = 128                       # TRUNK
+dilations = [1, 2, 3, 5, 8]
+kernel_size = 5                      # not given in the paper
+expansion_factor = 4
+epsilon = 1e-6
+se_width = 32                        # not given in the paper
+dropout = 0.1
+
+[model.Downsample]
+in_channels = 128                    # TRUNK
+out_channels = 256                   # HEAD_WIDTH
+kernel_size = 2
+stride = 2
+
+[model.DCT]
+in_features = 256                    # HEAD_WIDTH
+spatial_resolution = 8               # SPATIAL_RESOLUTION
+
+[model.KeyboardHead]
+spatial_resolution = 8               # SPATIAL_RESOLUTION
+
+# ------------------------------------------------------------------------------------ training (cell 16, TRAIN_CONFIG)
+[train]
+# paper, Table 10
+epochs = 120
+batch_size = 1024
+lr = 1e-3
+final_lr = 2e-5
+warmup_fraction = 0.05
+betas = [0.9, 0.999]
+weight_decay = 1e-4
+grad_clip = 1.0
+emit_alpha = 0.05
+# bookkeeping
+eval_batch_size = 4096
+log_every = 200
+checkpoint_dir = "checkpoints"       # read-only here: new runs write to runs/<kind>/<name>/checkpoints
+cache_dir = "cache"
+resume = true
+
+# ------------------------------------------------------------------------------- co-augmentation (cell 16, AUGMENT_CONFIG)
+[augment]
+# paper, Appendix C (QWERTY has three rows, so the Indic y-scale skip never applies)
+enabled = true                       # not in model.ipynb: false trains without co-augmentation (ablation)
+y_scale = [0.75, 1.0]
+x_scale = [0.85, 1.0]
+shear = 0.05
+flip_p = 0.5
+rotate = true
+translate = true
+reverse_p = 0.1

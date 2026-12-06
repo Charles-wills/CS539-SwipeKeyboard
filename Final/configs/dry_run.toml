@@ -1,0 +1,29 @@
+# Applied on top of every other file with --dry-run: model.ipynb's DRY_RUN ("2 epochs on 20k swipes, to check the
+# whole pipeline before the full run") and the LM section's dry run (2,000 sentences for one epoch, 2,000 swipes
+# per split). Outputs go to runs/dry_run/. Keys must already exist in the other files.
+
+[run.subset]
+train = 20000
+val = 5000
+test = 5000
+lm_train = 2000
+lm_val = 200
+lm_eval = 500
+rerank = 2000
+
+[encoder.train]
+epochs = 2
+resume = false
+
+[decoder.train]
+epochs = 2
+resume = false
+# dry runs only: the gate (val CTC < 0.205) cannot open in two epochs, so open it at once to exercise ranking
+rank_gate = inf
+
+[lm.train]
+epochs = 1
+resume = false
+
+[lm.eval]
+max_sentences = 100

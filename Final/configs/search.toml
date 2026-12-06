@@ -1,0 +1,18 @@
+# Lexicon and beam search: model.ipynb cells 20 and 26.
+
+[beam]
+# paper, Sec. 4.1 and Table 13 (the EN-val tune) (BEAM_CONFIG)
+beam_width = 100
+prune_gamma = 0.186
+prune_beta = 1.139
+encoder_scoring = [0.105, 0.050, 2.488]   # (γ, λ_f, β) for encoder-only search
+batch_size = 256
+
+[lexicon]
+# the deployment lexicon (paper, Sec. 4.1) and the hard-negative pool (Sec. 2.3), as in cells 20 and 27
+wordlist_url = "https://raw.githubusercontent.com/futo-org/android-keyboard/master/dictionaries/en_wordlist.combined.gz"
+negatives_repo = "futo-org/swipe-negatives"
+negatives_name = "en_qwerty"
+negatives_size = 128
+# beam search runs over the wordlist extended with the evaluation targets (Sec. 4.1)
+trie_includes_eval_targets = true

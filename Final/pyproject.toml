@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swipe-keyboard"
+version = "1.0.0"
+description = "Swipe-keyboard decoding: TCN/DCT gesture encoder, DFSMN decoder, trie beam search and DistilGPT2 context reranking"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.6",
+    "numpy",
+    "datasets",
+    "huggingface_hub",
+    "certifi",
+    "transformers",
+    "peft",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "nbformat", "nbconvert", "ipykernel"]
+
+[project.scripts]
+swipe = "swipe.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["swipe*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "data: needs the root cache/, checkpoints/ or the Hugging Face cache",
+    "slow: runs a command end to end (dry-run sizes)",
+]

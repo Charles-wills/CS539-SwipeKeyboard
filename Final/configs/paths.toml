@@ -1,0 +1,14 @@
+# Where everything lives. Relative paths resolve against the repository root (the directory that holds Final/),
+# and the CLI runs from there, as model.ipynb and context_lm did: the defaults are the existing root cache/ and
+# checkpoints/, so nothing is downloaded or preprocessed again.
+cache_dir = "cache"                  # preprocessed swipes, wordlist, LM corpus (model.ipynb TRAIN_CONFIG["cache_dir"])
+checkpoint_dir = "checkpoints"       # existing checkpoints: read and resumed from, never written
+runs_dir = "Final/runs"              # every new run (checkpoints, metrics, summaries) goes under here
+wordlist = "cache/en_wordlist.combined.gz"   # the AOSP wordlist (model.ipynb cell 27)
+encoded_dir = "cache/encoded"        # encoder outputs per encoder checkpoint (swipe encode-features)
+lexicon_dir = "cache/lexicon"        # the built lexicon, trie and hard negatives
+
+[dataset]
+name = "futo-org/swipe.futo.org"     # model.ipynb cell 2
+subset = "swipe-1"
+split_names = { train = "train", val = "validation", test = "test" }

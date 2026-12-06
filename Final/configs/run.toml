@@ -1,0 +1,11 @@
+# Run-wide settings. A subset size of 0 means the whole split; dry_run.toml sets the notebook's DRY_RUN sizes.
+seed = 0                             # model.ipynb SEED
+
+[subset]
+train = 0                            # swipes
+val = 0
+test = 0
+lm_train = 0                         # LM sentences
+lm_val = 0
+lm_eval = 0                          # held-out sentences per LM evaluation set
+rerank = 0                           # swipes per split for candidate export and α tuning

@@ -1,0 +1,9 @@
+# The keyboard demo (swipe demo).
+
+[window]
+width = 900                          # keyboard panel width in pixels; the height follows from aspect
+aspect = 2.47                        # canvas_width / canvas_height: the median over swipe-1 train (measured by
+                                     # `swipe demo --measure-aspect`; touches are normalized by the canvas size)
+
+[decode]
+top_k = 8                            # candidates shown

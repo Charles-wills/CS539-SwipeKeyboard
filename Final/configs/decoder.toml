@@ -1,0 +1,38 @@
+# The fixed-layout decoder: model.ipynb cell 26.
+
+[model]
+# paper, Sec. 2.3 (DECODER_CONFIG)
+hidden = 256                         # H_d
+bottleneck = 64                      # P_d
+context = 7                          # symmetric memory of 7 frames: a length-15 depthwise kernel
+blocks = 8                           # N_L
+dropout = 0.05
+
+[train]
+# paper, Sec. 2.3 and Table 10 (DECODER_TRAIN_CONFIG)
+epochs = 100
+batch_size = 2048
+lr = 3e-4
+warmup_epochs = 3                    # linear, then constant
+betas = [0.9, 0.98]
+weight_decay = 3e-3
+grad_clip = 1.0
+ema_decay = 0.999
+ctc_weight = 0.3
+rank_weight = 5.0
+cr_weight = 0.1
+cr_sigma = 0.10
+rank_gate = 0.205                    # val CTC below which the ranking term switches on
+lambda_mu = 10.0
+lambda_sigma = 1.0
+scorer_init = [0.30, 0.025, 1.80]    # (γ, λ_f, β); γ stays frozen
+scorer_lr = 5e-3
+scorer_final_lr = 1e-3
+scorer_momentum = 0.9
+# not given in the paper
+negatives_per_word = 32              # drawn each batch from the word's pool of up to 128
+# bookkeeping
+eval_batch_size = 512
+log_every = 100
+checkpoint_dir = "checkpoints"       # read-only here: new runs write to runs/<kind>/<name>/checkpoints
+resume = true
