@@ -16,6 +16,8 @@ dependencies = [
     "certifi",
     "transformers",
     "peft",
+    "accelerate",                 # the Hugging Face Trainer needs it
+    "safetensors",
     "matplotlib",
 ]
 

@@ -1,0 +1,29 @@
+# The exact versions everything in Final/ was tested with (Python 3.14, macOS, MPS).
+# pyproject.toml declares the same packages with loose bounds; this file pins them for a reproducible setup:
+#
+#   pip install -r Final/requirements.txt
+#   pip install -e Final --no-deps
+#
+# The demo also needs Tkinter, which ships with Python (on Linux: the python3-tk package).
+
+# model, training, data
+torch==2.13.0
+numpy==2.5.2
+datasets==5.2.0
+huggingface_hub==2.6.0
+certifi==2026.7.22
+
+# contextual language model (DistilGPT2 + LoRA, Hugging Face Trainer)
+transformers==5.26.0
+peft==0.22.0
+accelerate==1.16.0
+safetensors==0.8.0
+
+# figures
+matplotlib==3.11.1
+
+# tests and results.ipynb
+pytest==9.1.1
+nbformat==5.11.1
+nbconvert==7.17.1
+ipykernel==7.3.0

@@ -20,6 +20,8 @@ You need Python ≥ 3.12 (developed on 3.14, macOS, MPS). Install from the repos
 pip install -e "Final[dev]"
 ```
 
+For the exact versions everything was tested with, install `pip install -r Final/requirements.txt` first, then `pip install -e Final --no-deps`.
+
 This installs the `swipe` command and the `swipe` package. The `dev` extra adds pytest and Jupyter for the tests and `results.ipynb`.
 
 Data and paths:
