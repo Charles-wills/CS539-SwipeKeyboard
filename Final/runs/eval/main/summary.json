@@ -1,0 +1,57 @@
+{
+ "name": "main",
+ "kind": "eval",
+ "question": "Top-1/3/10 of the current checkpoints",
+ "dry_run": false,
+ "rows": [
+  {
+   "method": "greedy CTC (no lexicon)",
+   "split": "val",
+   "n": 52779,
+   "top-1": 0.6356505428295345
+  },
+  {
+   "method": "beam: encoder",
+   "split": "val",
+   "n": 52779,
+   "top-1": 0.9374182913658842,
+   "top-3": 0.9801057238674473,
+   "top-10": 0.9916822978836279,
+   "seconds": 8.120539426803589
+  },
+  {
+   "method": "beam: encoder_decoder",
+   "split": "val",
+   "n": 52779,
+   "top-1": 0.9436897250800508,
+   "top-3": 0.9833267019079558,
+   "top-10": 0.9927433259440308,
+   "seconds": 8.31577730178833
+  },
+  {
+   "method": "greedy CTC (no lexicon)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.6187755605335087
+  },
+  {
+   "method": "beam: encoder",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.9354898374401447,
+   "top-3": 0.9807640929735506,
+   "top-10": 0.9913890544400831,
+   "seconds": 7.267401695251465
+  },
+  {
+   "method": "beam: encoder_decoder",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.9427855073059455,
+   "top-3": 0.983394644361783,
+   "top-10": 0.9923960623933907,
+   "seconds": 7.790697336196899
+  }
+ ],
+ "selected": {}
+}

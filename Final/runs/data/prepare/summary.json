@@ -1,0 +1,10 @@
+{
+ "name": "prepare",
+ "kind": "data",
+ "question": "Preprocess the splits, the LM corpus and the lexicon",
+ "dry_run": false,
+ "rows": [],
+ "selected": {},
+ "lexicon_words": 150139,
+ "trie_words": 150139
+}

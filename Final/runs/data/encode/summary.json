@@ -1,0 +1,9 @@
+{
+ "name": "encode",
+ "kind": "data",
+ "question": "Encode every split with the frozen encoder",
+ "dry_run": false,
+ "rows": [],
+ "selected": {},
+ "directory": "/teamspace/studios/this_studio/CS539-SwipeKeyboard/cache/encoded/e2637eb099fa"
+}

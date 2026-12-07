@@ -1,0 +1,25 @@
+{
+ "kind": "experiments",
+ "name": "ablation_no_rank",
+ "status": "done",
+ "dry_run": false,
+ "question": "What does the ranking loss add?",
+ "started": "2026-12-07T00:40:05",
+ "finished": "2026-12-07T00:40:05",
+ "git_commit": "2fb5364",
+ "device": "cuda",
+ "python": "3.14.7",
+ "torch": "2.13.0+cu130",
+ "host": "Linux-6.8.0-1073-gcp-x86_64-with-glibc2.39",
+ "inputs": {
+  "encoder": {
+   "path": "/teamspace/studios/this_studio/CS539-SwipeKeyboard/Final/runs/encoder/main/checkpoints/encoder_best.pt",
+   "epoch": 116,
+   "sha256": "e2637eb099fae724c4769693c4d6994511a5c61730cd663a213ccbe7e8df3ece"
+  }
+ },
+ "outputs": {
+  "checkpoint": "/teamspace/studios/this_studio/CS539-SwipeKeyboard/Final/runs/experiments/ablation_no_rank/checkpoints/decoder_best.pt"
+ },
+ "previous_status": "done"
+}

@@ -1,0 +1,8 @@
+{
+ "alpha": 0.75,
+ "by_top_k": {
+  "10": 0.75
+ },
+ "mode": "encoder_decoder",
+ "lm": "Final/runs/lm/main/checkpoints/final"
+}

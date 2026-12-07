@@ -1,0 +1,54 @@
+{
+ "name": "encoder_decoder",
+ "kind": "rerank",
+ "question": "Tune \u03b1 on validation, report test (encoder_decoder)",
+ "dry_run": false,
+ "rows": [
+  {
+   "method": "encoder_decoder, no LM (\u03b1 = 1)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.9427855073059455,
+   "top-3": 0.983394644361783,
+   "top-10": 0.9923960623933907,
+   "alpha": 1.0,
+   "top_k": 10,
+   "mode": "encoder_decoder",
+   "lm": "Final/runs/lm/main/checkpoints/final"
+  },
+  {
+   "method": "encoder_decoder, LM only (\u03b1 = 0)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.7774923446844366,
+   "top-3": 0.9289545613350049,
+   "top-10": 0.9923960623933907,
+   "alpha": 0.0,
+   "top_k": 10,
+   "mode": "encoder_decoder",
+   "lm": "Final/runs/lm/main/checkpoints/final"
+  },
+  {
+   "method": "encoder_decoder + LM (\u03b1 = 0.75)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.9527733821081403,
+   "top-3": 0.9841139357570028,
+   "top-10": 0.9923960623933907,
+   "alpha": 0.75,
+   "fixed": 822,
+   "broken": 336,
+   "oracle": 0.9923960623933907,
+   "top_k": 10,
+   "mode": "encoder_decoder",
+   "lm": "Final/runs/lm/main/checkpoints/final"
+  }
+ ],
+ "selected": {
+  "alpha": 0.75,
+  "by_top_k": {
+   "10": 0.75
+  }
+ },
+ "lm": "Final/runs/lm/main/checkpoints/final"
+}

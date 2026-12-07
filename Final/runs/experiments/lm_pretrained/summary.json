@@ -1,0 +1,100 @@
+{
+ "name": "lm_pretrained",
+ "kind": "experiments",
+ "question": "Does fine-tuning DistilGPT2 on Swipe-1 sentences help the reranking?",
+ "dry_run": false,
+ "rows": [
+  {
+   "method": "encoder, no LM (\u03b1 = 1)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.9354898374401447,
+   "top-3": 0.9807640929735506,
+   "top-10": 0.9913890544400831,
+   "alpha": 1.0,
+   "top_k": 10,
+   "mode": "encoder",
+   "lm": "pretrained DistilGPT2"
+  },
+  {
+   "method": "encoder, pretrained LM only (\u03b1 = 0)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.7605787213054112,
+   "top-3": 0.9222548757681005,
+   "top-10": 0.9913890544400831,
+   "alpha": 0.0,
+   "top_k": 10,
+   "mode": "encoder",
+   "lm": "pretrained DistilGPT2"
+  },
+  {
+   "method": "encoder + pretrained LM (\u03b1 = 0.70)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.9499784212581434,
+   "top-3": 0.9827575576974454,
+   "top-10": 0.9913890544400831,
+   "alpha": 0.7,
+   "fixed": 1078,
+   "broken": 373,
+   "oracle": 0.9913890544400831,
+   "top_k": 10,
+   "mode": "encoder",
+   "lm": "pretrained DistilGPT2"
+  },
+  {
+   "method": "encoder_decoder, no LM (\u03b1 = 1)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.9427855073059455,
+   "top-3": 0.983394644361783,
+   "top-10": 0.9923960623933907,
+   "alpha": 1.0,
+   "top_k": 10,
+   "mode": "encoder_decoder",
+   "lm": "pretrained DistilGPT2"
+  },
+  {
+   "method": "encoder_decoder, pretrained LM only (\u03b1 = 0)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.746295649314618,
+   "top-3": 0.9175075525596498,
+   "top-10": 0.9923960623933907,
+   "alpha": 0.0,
+   "top_k": 10,
+   "mode": "encoder_decoder",
+   "lm": "pretrained DistilGPT2"
+  },
+  {
+   "method": "encoder_decoder + pretrained LM (\u03b1 = 0.75)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.9500400748063051,
+   "top-3": 0.9835179514581064,
+   "top-10": 0.9923960623933907,
+   "alpha": 0.75,
+   "fixed": 744,
+   "broken": 391,
+   "oracle": 0.9923960623933907,
+   "top_k": 10,
+   "mode": "encoder_decoder",
+   "lm": "pretrained DistilGPT2"
+  }
+ ],
+ "selected": {
+  "encoder": {
+   "alpha": 0.7,
+   "by_top_k": {
+    "10": 0.7
+   }
+  },
+  "encoder_decoder": {
+   "alpha": 0.75,
+   "by_top_k": {
+    "10": 0.75
+   }
+  }
+ }
+}

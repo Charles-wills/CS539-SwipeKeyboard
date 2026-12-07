@@ -1,0 +1,33 @@
+{
+ "name": "ablation_no_cr",
+ "kind": "experiments",
+ "question": "What does the CR-CTC consistency loss add?",
+ "dry_run": false,
+ "rows": [
+  {
+   "method": "beam search: encoder + decoder",
+   "split": "val",
+   "n": 52779,
+   "top-1": 0.9432728926277497,
+   "top-3": 0.9822088330586028,
+   "top-10": 0.9926296443661304,
+   "seconds": 8.34733271598816,
+   "gamma": 0.30000001192092896,
+   "freq_weight": 0.056277453899383545,
+   "length_weight": 1.62008535861969
+  },
+  {
+   "method": "beam search: encoder + decoder",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.9414702316118293,
+   "top-3": 0.9822848804948725,
+   "top-10": 0.9920055899217,
+   "seconds": 7.7576422691345215,
+   "gamma": 0.30000001192092896,
+   "freq_weight": 0.056277453899383545,
+   "length_weight": 1.62008535861969
+  }
+ ],
+ "selected": {}
+}

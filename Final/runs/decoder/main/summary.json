@@ -1,0 +1,21 @@
+{
+ "name": "main",
+ "kind": "decoder",
+ "question": "Train the decoder on the frozen encoder",
+ "dry_run": false,
+ "rows": [
+  {
+   "method": "encoder + decoder (val rerank among pool)",
+   "split": "val",
+   "rerank_acc": 0.9575749254668131,
+   "greedy_acc": 0.6262528657231096,
+   "ctc": 0.3475765026691487,
+   "epoch": 26,
+   "n": 52779
+  }
+ ],
+ "selected": {
+  "best_epoch": 26
+ },
+ "seconds": 10303.862851381302
+}

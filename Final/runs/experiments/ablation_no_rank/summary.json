@@ -1,0 +1,33 @@
+{
+ "name": "ablation_no_rank",
+ "kind": "experiments",
+ "question": "What does the ranking loss add?",
+ "dry_run": false,
+ "rows": [
+  {
+   "method": "beam search: encoder + decoder",
+   "split": "val",
+   "n": 52779,
+   "top-1": 0.9373235567176339,
+   "top-3": 0.9783626063396427,
+   "top-10": 0.9913791470092271,
+   "seconds": 8.708954095840454,
+   "gamma": 0.30000001192092896,
+   "freq_weight": 0.02500000037252903,
+   "length_weight": 1.7999999523162842
+  },
+  {
+   "method": "beam search: encoder + decoder",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.9353048767956595,
+   "top-3": 0.9800448015783308,
+   "top-10": 0.9916151174500093,
+   "seconds": 7.8660008907318115,
+   "gamma": 0.30000001192092896,
+   "freq_weight": 0.02500000037252903,
+   "length_weight": 1.7999999523162842
+  }
+ ],
+ "selected": {}
+}

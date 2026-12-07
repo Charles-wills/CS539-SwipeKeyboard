@@ -1,0 +1,19 @@
+{
+ "kind": "experiments",
+ "name": "ablation_raw_xy",
+ "status": "done",
+ "dry_run": false,
+ "question": "Do the Savitzky-Golay derivatives and curvature help over raw (x, y)?",
+ "started": "2026-12-06T20:06:11",
+ "finished": "2026-12-06T20:06:11",
+ "git_commit": "2fb5364",
+ "device": "cuda",
+ "python": "3.14.7",
+ "torch": "2.13.0+cu130",
+ "host": "Linux-6.8.0-1073-gcp-x86_64-with-glibc2.39",
+ "inputs": {},
+ "outputs": {
+  "checkpoint": "/teamspace/studios/this_studio/CS539-SwipeKeyboard/Final/runs/experiments/ablation_raw_xy/checkpoints/encoder_best.pt"
+ },
+ "previous_status": "done"
+}

@@ -1,0 +1,16 @@
+{
+ "kind": "experiments",
+ "name": "baseline_prototype",
+ "status": "done",
+ "dry_run": false,
+ "question": "How much does the CTC + lexicon architecture beat a closed-vocabulary word classifier?",
+ "started": "2026-12-06T16:25:06",
+ "finished": "2026-12-06T16:32:56",
+ "git_commit": "2fb5364",
+ "device": "cuda",
+ "python": "3.14.7",
+ "torch": "2.13.0+cu130",
+ "host": "Linux-6.8.0-1073-gcp-x86_64-with-glibc2.39",
+ "inputs": {},
+ "outputs": {}
+}

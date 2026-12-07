@@ -1,0 +1,49 @@
+{
+ "name": "lm",
+ "kind": "eval",
+ "question": "Perplexity and next-word accuracy of the language models",
+ "dry_run": false,
+ "rows": [
+  {
+   "method": "pretrained",
+   "split": "lm_validation",
+   "perplexity": 118.42308160849132,
+   "loss": 4.774263649468063,
+   "top-1": 0.22009935040122278,
+   "top-5": 0.3965418418035919,
+   "n": 20936,
+   "model": "distilbert/distilgpt2"
+  },
+  {
+   "method": "pretrained",
+   "split": "test",
+   "perplexity": 125.09303918900099,
+   "loss": 4.829057773950381,
+   "top-1": 0.21703853955375255,
+   "top-5": 0.38795518207282914,
+   "n": 20706,
+   "model": "distilbert/distilgpt2"
+  },
+  {
+   "method": "fine-tuned",
+   "split": "lm_validation",
+   "perplexity": 53.548751438141196,
+   "loss": 3.980592480807583,
+   "top-1": 0.2533435231180741,
+   "top-5": 0.44440198700802447,
+   "n": 20936,
+   "model": "Final/runs/lm/main/checkpoints/final"
+  },
+  {
+   "method": "fine-tuned",
+   "split": "test",
+   "perplexity": 56.62253653327587,
+   "loss": 4.036407077925721,
+   "top-1": 0.24529121993625036,
+   "top-5": 0.43489809716990246,
+   "n": 20706,
+   "model": "Final/runs/lm/main/checkpoints/final"
+  }
+ ],
+ "selected": {}
+}

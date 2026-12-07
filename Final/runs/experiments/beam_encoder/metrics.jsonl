@@ -1,0 +1,2 @@
+{"event": "val", "method": "beam search: encoder", "split": "val", "n": 52779, "top-1": 0.9374182913658842, "top-3": 0.9801057238674473, "top-10": 0.9916822978836279, "mode": "encoder", "seconds": 8.321657180786133, "time": "2026-12-06T15:31:02"}
+{"event": "test", "method": "beam search: encoder", "split": "test", "n": 48659, "top-1": 0.9354898374401447, "top-3": 0.9807640929735506, "top-10": 0.9913890544400831, "mode": "encoder", "seconds": 7.396064519882202, "time": "2026-12-06T15:31:02"}

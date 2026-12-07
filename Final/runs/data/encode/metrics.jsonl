@@ -1,0 +1,6 @@
+{"event": "encode", "split": "train", "swipes": 914601, "seconds": 36.65505337715149, "bytes": 3842241197, "time": "2026-12-06T08:31:57"}
+{"event": "encode", "split": "val", "swipes": 52779, "seconds": 1.9861433506011963, "bytes": 221726937, "time": "2026-12-06T08:31:59"}
+{"event": "encode", "split": "test", "swipes": 48659, "seconds": 1.8228678703308105, "bytes": 204418851, "time": "2026-12-06T08:32:01"}
+{"event": "encode", "split": "train", "swipes": 914601, "seconds": 37.095213890075684, "bytes": 3842241197, "time": "2026-12-06T12:15:45"}
+{"event": "encode", "split": "val", "swipes": 52779, "seconds": 2.0033490657806396, "bytes": 221726937, "time": "2026-12-06T12:15:47"}
+{"event": "encode", "split": "test", "swipes": 48659, "seconds": 1.837311029434204, "bytes": 204418851, "time": "2026-12-06T12:15:49"}

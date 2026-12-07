@@ -1,0 +1,19 @@
+{
+ "kind": "experiments",
+ "name": "ablation_encoder_control60",
+ "status": "done",
+ "dry_run": false,
+ "question": "Matched control for the encoder ablations: the full encoder at the ablation budget",
+ "started": "2026-12-06T18:20:15",
+ "finished": "2026-12-06T18:20:15",
+ "git_commit": "2fb5364",
+ "device": "cuda",
+ "python": "3.14.7",
+ "torch": "2.13.0+cu130",
+ "host": "Linux-6.8.0-1073-gcp-x86_64-with-glibc2.39",
+ "inputs": {},
+ "outputs": {
+  "checkpoint": "/teamspace/studios/this_studio/CS539-SwipeKeyboard/Final/runs/experiments/ablation_encoder_control60/checkpoints/encoder_best.pt"
+ },
+ "previous_status": "done"
+}

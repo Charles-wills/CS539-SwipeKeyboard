@@ -1,0 +1,19 @@
+{
+ "kind": "experiments",
+ "name": "ablation_no_augment",
+ "status": "done",
+ "dry_run": false,
+ "question": "Does co-augmentation help?",
+ "started": "2026-12-06T21:51:28",
+ "finished": "2026-12-06T21:51:28",
+ "git_commit": "2fb5364",
+ "device": "cuda",
+ "python": "3.14.7",
+ "torch": "2.13.0+cu130",
+ "host": "Linux-6.8.0-1073-gcp-x86_64-with-glibc2.39",
+ "inputs": {},
+ "outputs": {
+  "checkpoint": "/teamspace/studios/this_studio/CS539-SwipeKeyboard/Final/runs/experiments/ablation_no_augment/checkpoints/encoder_best.pt"
+ },
+ "previous_status": "done"
+}

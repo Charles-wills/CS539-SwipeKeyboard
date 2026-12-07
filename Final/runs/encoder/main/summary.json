@@ -1,0 +1,22 @@
+{
+ "name": "main",
+ "kind": "encoder",
+ "question": "Train the gesture encoder",
+ "dry_run": false,
+ "rows": [
+  {
+   "method": "encoder (greedy, no lexicon)",
+   "split": "val",
+   "top-1": 0.6356505751609802,
+   "ctc": 0.333921879529953,
+   "epoch": 116,
+   "n": 52779
+  }
+ ],
+ "selected": {
+  "best_epoch": 116
+ },
+ "seconds": 12813.11459684372,
+ "epochs": 120,
+ "train_swipes": 914601
+}

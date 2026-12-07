@@ -1,0 +1,100 @@
+{
+ "name": "lm_fusion",
+ "kind": "experiments",
+ "question": "What does sentence context add? (the full system)",
+ "dry_run": false,
+ "rows": [
+  {
+   "method": "encoder, no LM (\u03b1 = 1)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.9354898374401447,
+   "top-3": 0.9807640929735506,
+   "top-10": 0.9913890544400831,
+   "alpha": 1.0,
+   "top_k": 10,
+   "mode": "encoder",
+   "lm": "Final/runs/lm/main/checkpoints/final"
+  },
+  {
+   "method": "encoder, fine-tuned LM only (\u03b1 = 0)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.7880762037855279,
+   "top-3": 0.931646766271399,
+   "top-10": 0.9913890544400831,
+   "alpha": 0.0,
+   "top_k": 10,
+   "mode": "encoder",
+   "lm": "Final/runs/lm/main/checkpoints/final"
+  },
+  {
+   "method": "encoder + fine-tuned LM (\u03b1 = 0.65)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.9517458229721121,
+   "top-3": 0.9824287387739165,
+   "top-10": 0.9913890544400831,
+   "alpha": 0.65,
+   "fixed": 1246,
+   "broken": 455,
+   "oracle": 0.9913890544400831,
+   "top_k": 10,
+   "mode": "encoder",
+   "lm": "Final/runs/lm/main/checkpoints/final"
+  },
+  {
+   "method": "encoder_decoder, no LM (\u03b1 = 1)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.9427855073059455,
+   "top-3": 0.983394644361783,
+   "top-10": 0.9923960623933907,
+   "alpha": 1.0,
+   "top_k": 10,
+   "mode": "encoder_decoder",
+   "lm": "Final/runs/lm/main/checkpoints/final"
+  },
+  {
+   "method": "encoder_decoder, fine-tuned LM only (\u03b1 = 0)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.7774923446844366,
+   "top-3": 0.9289545613350049,
+   "top-10": 0.9923960623933907,
+   "alpha": 0.0,
+   "top_k": 10,
+   "mode": "encoder_decoder",
+   "lm": "Final/runs/lm/main/checkpoints/final"
+  },
+  {
+   "method": "encoder_decoder + fine-tuned LM (\u03b1 = 0.75)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.9527733821081403,
+   "top-3": 0.9841139357570028,
+   "top-10": 0.9923960623933907,
+   "alpha": 0.75,
+   "fixed": 822,
+   "broken": 336,
+   "oracle": 0.9923960623933907,
+   "top_k": 10,
+   "mode": "encoder_decoder",
+   "lm": "Final/runs/lm/main/checkpoints/final"
+  }
+ ],
+ "selected": {
+  "encoder": {
+   "alpha": 0.65,
+   "by_top_k": {
+    "10": 0.65
+   }
+  },
+  "encoder_decoder": {
+   "alpha": 0.75,
+   "by_top_k": {
+    "10": 0.75
+   }
+  }
+ }
+}

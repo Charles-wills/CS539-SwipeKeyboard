@@ -1,0 +1,44 @@
+{
+ "kind": "experiments",
+ "name": "sweep_topk",
+ "status": "done",
+ "dry_run": false,
+ "question": "How many beam candidates should the language model see?",
+ "started": "2026-12-06T15:55:59",
+ "finished": "2026-12-06T16:24:46",
+ "git_commit": "2fb5364",
+ "device": "cuda",
+ "python": "3.14.7",
+ "torch": "2.13.0+cu130",
+ "host": "Linux-6.8.0-1073-gcp-x86_64-with-glibc2.39",
+ "inputs": {
+  "encoder/encoder": {
+   "path": "/teamspace/studios/this_studio/CS539-SwipeKeyboard/Final/runs/encoder/main/checkpoints/encoder_best.pt",
+   "epoch": 116,
+   "sha256": "e2637eb099fae724c4769693c4d6994511a5c61730cd663a213ccbe7e8df3ece"
+  },
+  "encoder/lm": {
+   "path": null,
+   "label": "Final/runs/lm/main/checkpoints/final",
+   "sha256": "6a91183aac775a1f33c45385a2e95f6d9e3aa52a121ad09dbf757ceee6c6c60f",
+   "source": "/teamspace/studios/this_studio/CS539-SwipeKeyboard/Final/runs/lm/main/checkpoints/final"
+  },
+  "encoder_decoder/encoder": {
+   "path": "/teamspace/studios/this_studio/CS539-SwipeKeyboard/Final/runs/encoder/main/checkpoints/encoder_best.pt",
+   "epoch": 116,
+   "sha256": "e2637eb099fae724c4769693c4d6994511a5c61730cd663a213ccbe7e8df3ece"
+  },
+  "encoder_decoder/decoder": {
+   "path": "/teamspace/studios/this_studio/CS539-SwipeKeyboard/Final/runs/decoder/main/checkpoints/decoder_best.pt",
+   "epoch": 26,
+   "sha256": "a750252f29e878fef9c54e69bfc4d0f86fbc1c71c971e8b784d382187d7ea7ca"
+  },
+  "encoder_decoder/lm": {
+   "path": null,
+   "label": "Final/runs/lm/main/checkpoints/final",
+   "sha256": "6a91183aac775a1f33c45385a2e95f6d9e3aa52a121ad09dbf757ceee6c6c60f",
+   "source": "/teamspace/studios/this_studio/CS539-SwipeKeyboard/Final/runs/lm/main/checkpoints/final"
+  }
+ },
+ "outputs": {}
+}

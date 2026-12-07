@@ -1,0 +1,22 @@
+{
+ "kind": "eval",
+ "name": "lm",
+ "status": "done",
+ "dry_run": false,
+ "question": "Perplexity and next-word accuracy of the language models",
+ "started": "2026-12-06T15:29:32",
+ "finished": "2026-12-06T15:30:26",
+ "git_commit": "2fb5364",
+ "device": "cuda",
+ "python": "3.14.7",
+ "torch": "2.13.0+cu130",
+ "host": "Linux-6.8.0-1073-gcp-x86_64-with-glibc2.39",
+ "inputs": {
+  "lm": {
+   "path": "/teamspace/studios/this_studio/CS539-SwipeKeyboard/Final/runs/lm/main/checkpoints/final",
+   "partial": false,
+   "label": "Final/runs/lm/main/checkpoints/final"
+  }
+ },
+ "outputs": {}
+}

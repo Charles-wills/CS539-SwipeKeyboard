@@ -1,0 +1,279 @@
+{
+ "argv": [
+  "/home/zeus/miniconda3/envs/cloudspace/bin/swipe",
+  "experiment",
+  "run",
+  "ablation_raw_xy",
+  "--set",
+  "encoder.train.resume=false"
+ ],
+ "config": {
+  "paths": {
+   "cache_dir": "cache",
+   "checkpoint_dir": "checkpoints",
+   "runs_dir": "Final/runs",
+   "wordlist": "cache/en_wordlist.combined.gz",
+   "encoded_dir": "cache/encoded",
+   "lexicon_dir": "cache/lexicon",
+   "dataset": {
+    "name": "futo-org/swipe.futo.org",
+    "subset": "swipe-1",
+    "split_names": {
+     "train": "train",
+     "val": "validation",
+     "test": "test"
+    }
+   }
+  },
+  "run": {
+   "seed": 0,
+   "subset": {
+    "train": 0,
+    "val": 0,
+    "test": 0,
+    "lm_train": 0,
+    "lm_val": 0,
+    "lm_eval": 0,
+    "rerank": 0
+   }
+  },
+  "encoder": {
+   "features": "raw",
+   "model": {
+    "FeatureProjection": {
+     "window": 3,
+     "degree": 2,
+     "clamp": 2.0
+    },
+    "TCN": {
+     "feature_channels": 8,
+     "channels": 128,
+     "dilations": [
+      1,
+      2,
+      3,
+      5,
+      8
+     ],
+     "kernel_size": 5,
+     "expansion_factor": 4,
+     "epsilon": 1e-06,
+     "se_width": 32,
+     "dropout": 0.1
+    },
+    "Downsample": {
+     "in_channels": 128,
+     "out_channels": 256,
+     "kernel_size": 2,
+     "stride": 2
+    },
+    "DCT": {
+     "in_features": 256,
+     "spatial_resolution": 8
+    },
+    "KeyboardHead": {
+     "spatial_resolution": 8
+    }
+   },
+   "train": {
+    "epochs": 60,
+    "batch_size": 1024,
+    "lr": 0.001,
+    "final_lr": 2e-05,
+    "warmup_fraction": 0.05,
+    "betas": [
+     0.9,
+     0.999
+    ],
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "emit_alpha": 0.05,
+    "eval_batch_size": 4096,
+    "log_every": 200,
+    "checkpoint_dir": "checkpoints",
+    "cache_dir": "cache",
+    "resume": false
+   },
+   "augment": {
+    "enabled": true,
+    "y_scale": [
+     0.75,
+     1.0
+    ],
+    "x_scale": [
+     0.85,
+     1.0
+    ],
+    "shear": 0.05,
+    "flip_p": 0.5,
+    "rotate": true,
+    "translate": true,
+    "reverse_p": 0.1
+   }
+  },
+  "decoder": {
+   "model": {
+    "hidden": 256,
+    "bottleneck": 64,
+    "context": 7,
+    "blocks": 8,
+    "dropout": 0.05
+   },
+   "train": {
+    "epochs": 100,
+    "batch_size": 2048,
+    "lr": 0.0003,
+    "warmup_epochs": 3,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.003,
+    "grad_clip": 1.0,
+    "ema_decay": 0.999,
+    "ctc_weight": 0.3,
+    "rank_weight": 5.0,
+    "cr_weight": 0.1,
+    "cr_sigma": 0.1,
+    "rank_gate": 0.205,
+    "lambda_mu": 10.0,
+    "lambda_sigma": 1.0,
+    "scorer_init": [
+     0.3,
+     0.025,
+     1.8
+    ],
+    "scorer_lr": 0.005,
+    "scorer_final_lr": 0.001,
+    "scorer_momentum": 0.9,
+    "negatives_per_word": 32,
+    "eval_batch_size": 512,
+    "log_every": 100,
+    "checkpoint_dir": "checkpoints",
+    "resume": true
+   }
+  },
+  "search": {
+   "beam": {
+    "beam_width": 100,
+    "prune_gamma": 0.186,
+    "prune_beta": 1.139,
+    "encoder_scoring": [
+     0.105,
+     0.05,
+     2.488
+    ],
+    "batch_size": 256
+   },
+   "lexicon": {
+    "wordlist_url": "https://raw.githubusercontent.com/futo-org/android-keyboard/master/dictionaries/en_wordlist.combined.gz",
+    "negatives_repo": "futo-org/swipe-negatives",
+    "negatives_name": "en_qwerty",
+    "negatives_size": 128,
+    "trie_includes_eval_targets": true
+   }
+  },
+  "lm": {
+   "model": {
+    "model_name": "distilbert/distilgpt2",
+    "max_length": 128,
+    "device": "auto"
+   },
+   "data": {
+    "dataset": "futo-org/swipe.futo.org",
+    "subset": "swipe-1",
+    "val_fraction": 0.05,
+    "drop_flagged": true,
+    "min_words": 2,
+    "seed": 0,
+    "corpus_path": "cache/context_lm/corpus.json"
+   },
+   "lora": {
+    "enabled": true,
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+     "c_attn",
+     "c_proj",
+     "c_fc"
+    ]
+   },
+   "train": {
+    "epochs": 3,
+    "batch_size": 16,
+    "eval_batch_size": 64,
+    "lr": 0.0002,
+    "weight_decay": 0.0,
+    "lr_scheduler": "linear",
+    "warmup_steps": 0,
+    "grad_clip": 1.0,
+    "precision": "fp32",
+    "sampling": "group_by_length",
+    "seed": 0,
+    "output_dir": "checkpoints/context_lm",
+    "resume": true,
+    "log_every": 200,
+    "save_total_limit": 2,
+    "save_merged": false
+   },
+   "eval": {
+    "ks": [
+     1,
+     5
+    ],
+    "max_sentences": 2000,
+    "max_word_tokens": 4,
+    "batch_size": 64,
+    "host_batch": 32,
+    "pair_batch": 512,
+    "seed": 0
+   },
+   "rerank": {
+    "alpha": 0.5,
+    "alpha_grid": [
+     0.0,
+     0.05,
+     0.1,
+     0.15,
+     0.2,
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85,
+     0.9,
+     0.95,
+     1.0
+    ],
+    "top_k": 10,
+    "end_of_word": false,
+    "case_variants": true,
+    "host_batch": 32,
+    "pair_batch": 512
+   }
+  },
+  "demo": {
+   "window": {
+    "width": 900,
+    "aspect": 2.383
+   },
+   "decode": {
+    "top_k": 8
+   }
+  },
+  "plot": {
+   "format": "png",
+   "dpi": 150
+  },
+  "dry_run": false
+ }
+}

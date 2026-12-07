@@ -1,0 +1,20 @@
+{"event": "data", "split": "train", "kept": 914601, "time": "2026-12-06T08:12:00"}
+{"event": "data", "split": "val", "kept": 52779, "time": "2026-12-06T08:12:00"}
+{"event": "data", "split": "test", "kept": 48659, "time": "2026-12-06T08:12:00"}
+{"event": "data", "split": "lm", "train": 90215, "validation": 4748, "time": "2026-12-06T08:12:29"}
+{"event": "data", "split": "train", "kept": 914601, "time": "2026-12-06T08:30:41"}
+{"event": "data", "split": "val", "kept": 52779, "time": "2026-12-06T08:30:41"}
+{"event": "data", "split": "test", "kept": 48659, "time": "2026-12-06T08:30:41"}
+{"event": "data", "split": "lm", "train": 90215, "validation": 4748, "time": "2026-12-06T08:30:41"}
+{"event": "data", "split": "train", "kept": 914601, "time": "2026-12-06T08:33:04"}
+{"event": "data", "split": "val", "kept": 52779, "time": "2026-12-06T08:33:04"}
+{"event": "data", "split": "test", "kept": 48659, "time": "2026-12-06T08:33:04"}
+{"event": "data", "split": "lm", "train": 90215, "validation": 4748, "time": "2026-12-06T08:33:04"}
+{"event": "data", "split": "train", "kept": 914601, "time": "2026-12-06T08:34:18"}
+{"event": "data", "split": "val", "kept": 52779, "time": "2026-12-06T08:34:18"}
+{"event": "data", "split": "test", "kept": 48659, "time": "2026-12-06T08:34:18"}
+{"event": "data", "split": "lm", "train": 90215, "validation": 4748, "time": "2026-12-06T08:34:18"}
+{"event": "data", "split": "train", "kept": 914601, "time": "2026-12-06T08:41:23"}
+{"event": "data", "split": "val", "kept": 52779, "time": "2026-12-06T08:41:23"}
+{"event": "data", "split": "test", "kept": 48659, "time": "2026-12-06T08:41:23"}
+{"event": "data", "split": "lm", "train": 90215, "validation": 4748, "time": "2026-12-06T08:41:23"}

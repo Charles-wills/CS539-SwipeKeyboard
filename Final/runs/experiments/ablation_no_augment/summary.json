@@ -1,0 +1,41 @@
+{
+ "name": "ablation_no_augment",
+ "kind": "experiments",
+ "question": "Does co-augmentation help?",
+ "dry_run": false,
+ "rows": [
+  {
+   "method": "greedy CTC (no lexicon)",
+   "split": "val",
+   "n": 52779,
+   "top-1": 0.804505579870782,
+   "epoch": 44
+  },
+  {
+   "method": "beam search: encoder",
+   "split": "val",
+   "n": 52779,
+   "top-1": 0.9364519979537316,
+   "top-3": 0.9775668352943405,
+   "top-10": 0.9907349514011254,
+   "epoch": 44
+  },
+  {
+   "method": "greedy CTC (no lexicon)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.7923919521568467,
+   "epoch": 44
+  },
+  {
+   "method": "beam search: encoder",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.9334552703508087,
+   "top-3": 0.9774553525555396,
+   "top-10": 0.9897449598224378,
+   "epoch": 44
+  }
+ ],
+ "selected": {}
+}

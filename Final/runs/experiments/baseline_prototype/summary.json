@@ -1,0 +1,31 @@
+{
+ "name": "baseline_prototype",
+ "kind": "experiments",
+ "question": "How much does the CTC + lexicon architecture beat a closed-vocabulary word classifier?",
+ "dry_run": false,
+ "rows": [
+  {
+   "method": "prototype CNN classifier (10k words)",
+   "split": "val",
+   "n": 52779,
+   "top-1": 0.8455635764224407,
+   "top-3": 0.87927016426988,
+   "top-10": 0.8848405615869949,
+   "coverage": 0.8882131576538086,
+   "best_epoch": 10
+  },
+  {
+   "method": "prototype CNN classifier (10k words)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.8405433732711317,
+   "top-3": 0.8764873918494009,
+   "top-10": 0.8836392034361578,
+   "coverage": 0.8869068026542664,
+   "best_epoch": 10
+  }
+ ],
+ "selected": {
+  "best_epoch": 10
+ }
+}

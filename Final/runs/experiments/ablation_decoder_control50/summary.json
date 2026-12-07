@@ -1,0 +1,33 @@
+{
+ "name": "ablation_decoder_control50",
+ "kind": "experiments",
+ "question": "Matched control for the decoder ablations: the full decoder loss at the ablation budget",
+ "dry_run": false,
+ "rows": [
+  {
+   "method": "beam search: encoder + decoder",
+   "split": "val",
+   "n": 52779,
+   "top-1": 0.943765512798651,
+   "top-3": 0.9826825062998541,
+   "top-10": 0.9925349097178802,
+   "seconds": 8.623383522033691,
+   "gamma": 0.30000001192092896,
+   "freq_weight": 0.056579623371362686,
+   "length_weight": 1.6483596563339233
+  },
+  {
+   "method": "beam search: encoder + decoder",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.9419634599971228,
+   "top-3": 0.9832302349000185,
+   "top-10": 0.9921905505661851,
+   "seconds": 7.953789710998535,
+   "gamma": 0.30000001192092896,
+   "freq_weight": 0.056579623371362686,
+   "length_weight": 1.6483596563339233
+  }
+ ],
+ "selected": {}
+}

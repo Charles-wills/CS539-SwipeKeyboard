@@ -1,0 +1,49 @@
+{
+ "name": "beam_decoder",
+ "kind": "experiments",
+ "question": "What does the DFSMN decoder add over the encoder alone?",
+ "dry_run": false,
+ "rows": [
+  {
+   "method": "beam search: encoder",
+   "split": "val",
+   "n": 52779,
+   "top-1": 0.9374182913658842,
+   "top-3": 0.9801057238674473,
+   "top-10": 0.9916822978836279,
+   "mode": "encoder",
+   "seconds": 8.190562009811401
+  },
+  {
+   "method": "beam search: encoder + decoder",
+   "split": "val",
+   "n": 52779,
+   "top-1": 0.9436897250800508,
+   "top-3": 0.9833267019079558,
+   "top-10": 0.9927433259440308,
+   "mode": "encoder_decoder",
+   "seconds": 8.473604917526245
+  },
+  {
+   "method": "beam search: encoder",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.9354898374401447,
+   "top-3": 0.9807640929735506,
+   "top-10": 0.9913890544400831,
+   "mode": "encoder",
+   "seconds": 7.20246434211731
+  },
+  {
+   "method": "beam search: encoder + decoder",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.9427855073059455,
+   "top-3": 0.983394644361783,
+   "top-10": 0.9923960623933907,
+   "mode": "encoder_decoder",
+   "seconds": 7.555392026901245
+  }
+ ],
+ "selected": {}
+}

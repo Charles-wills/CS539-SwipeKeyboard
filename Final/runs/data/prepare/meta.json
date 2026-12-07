@@ -1,0 +1,17 @@
+{
+ "kind": "data",
+ "name": "prepare",
+ "status": "done",
+ "dry_run": false,
+ "question": "Preprocess the splits, the LM corpus and the lexicon",
+ "started": "2026-12-06T08:41:22",
+ "finished": "2026-12-06T08:41:25",
+ "git_commit": "2fb5364",
+ "device": "cuda",
+ "python": "3.14.7",
+ "torch": "2.13.0+cu130",
+ "host": "Linux-6.8.0-1073-gcp-x86_64-with-glibc2.39",
+ "inputs": {},
+ "outputs": {},
+ "previous_status": "done"
+}

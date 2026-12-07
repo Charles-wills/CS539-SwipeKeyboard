@@ -1,0 +1,23 @@
+{
+ "name": "greedy_ctc",
+ "kind": "experiments",
+ "question": "What do the lexicon and the beam search add over best-path decoding?",
+ "dry_run": false,
+ "rows": [
+  {
+   "method": "greedy CTC (no lexicon)",
+   "split": "val",
+   "n": 52779,
+   "top-1": 0.6356505428295345,
+   "mode": "encoder"
+  },
+  {
+   "method": "greedy CTC (no lexicon)",
+   "split": "test",
+   "n": 48659,
+   "top-1": 0.6187755605335087,
+   "mode": "encoder"
+  }
+ ],
+ "selected": {}
+}

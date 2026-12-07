@@ -1,0 +1,158 @@
+{
+ "lm_config": {
+  "model_name": "distilbert/distilgpt2",
+  "max_length": 128,
+  "device": "auto"
+ },
+ "lora_config": {
+  "enabled": true,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "target_modules": [
+   "c_attn",
+   "c_proj",
+   "c_fc"
+  ]
+ },
+ "train_config": {
+  "epochs": 3,
+  "batch_size": 16,
+  "eval_batch_size": 64,
+  "lr": 0.0002,
+  "weight_decay": 0.0,
+  "lr_scheduler": "linear",
+  "warmup_steps": 0,
+  "grad_clip": 1.0,
+  "precision": "fp32",
+  "sampling": "group_by_length",
+  "seed": 0,
+  "output_dir": "/teamspace/studios/this_studio/CS539-SwipeKeyboard/Final/runs/lm/main/checkpoints",
+  "resume": false,
+  "log_every": 200,
+  "save_total_limit": 2,
+  "save_merged": false
+ },
+ "base_model_config": {
+  "transformers_version": "5.26.0",
+  "architectures": [
+   "GPT2LMHeadModel"
+  ],
+  "output_hidden_states": false,
+  "return_dict": true,
+  "dtype": "float32",
+  "chunk_size_feed_forward": 0,
+  "is_encoder_decoder": false,
+  "id2label": {
+   "0": "LABEL_0"
+  },
+  "label2id": {
+   "LABEL_0": 0
+  },
+  "problem_type": null,
+  "vocab_size": 50257,
+  "n_positions": 1024,
+  "n_embd": 768,
+  "n_layer": 6,
+  "n_head": 12,
+  "n_inner": null,
+  "activation_function": "gelu_new",
+  "resid_pdrop": 0.1,
+  "embd_pdrop": 0.1,
+  "attn_pdrop": 0.1,
+  "layer_norm_epsilon": 1e-05,
+  "initializer_range": 0.02,
+  "summary_type": "cls_index",
+  "summary_use_proj": true,
+  "summary_activation": null,
+  "summary_proj_to_labels": true,
+  "summary_first_dropout": 0.1,
+  "scale_attn_weights": true,
+  "use_cache": false,
+  "bos_token_id": 50256,
+  "eos_token_id": 50256,
+  "pad_token_id": 50256,
+  "scale_attn_by_inverse_layer_idx": false,
+  "reorder_and_upcast_attn": false,
+  "add_cross_attention": false,
+  "tie_word_embeddings": true,
+  "_name_or_path": "distilbert/distilgpt2",
+  "_num_labels": 1,
+  "model_type": "gpt2",
+  "n_ctx": 1024,
+  "task_specific_params": {
+   "text-generation": {
+    "do_sample": true,
+    "max_length": 50
+   }
+  },
+  "output_attentions": false
+ },
+ "data_stats": {
+  "train": {
+   "rows": 939550,
+   "malformed_rows": 0,
+   "flagged": 439,
+   "too_short": 0,
+   "distinct": 96164,
+   "spellings_merged": 0,
+   "kept": 95725,
+   "overlap_with_eval_splits": 762
+  },
+  "validation": {
+   "rows": 54269,
+   "malformed_rows": 0,
+   "flagged": 16,
+   "too_short": 0,
+   "distinct": 5809,
+   "spellings_merged": 0,
+   "kept": 5793
+  },
+  "test": {
+   "rows": 49970,
+   "malformed_rows": 0,
+   "flagged": 29,
+   "too_short": 0,
+   "distinct": 5362,
+   "spellings_merged": 0,
+   "kept": 5333
+  },
+  "lm_train_sentences": 90215,
+  "lm_validation_sentences": 4748,
+  "train_tokens": {
+   "sentences": 90215,
+   "tokens": 1398979,
+   "mean_length": 15.507166214044227,
+   "max_length": 37,
+   "truncated": 0
+  },
+  "validation_tokens": {
+   "sentences": 4748,
+   "tokens": 73631,
+   "mean_length": 15.507792754844145,
+   "max_length": 31,
+   "truncated": 0
+  }
+ },
+ "best_checkpoint": "/teamspace/studios/this_studio/CS539-SwipeKeyboard/Final/runs/lm/main/checkpoints/checkpoint-16917",
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 3.8557894461495534,
+   "val_loss": 3.712529420852661,
+   "val_perplexity": 40.957273798101745
+  },
+  {
+   "epoch": 2,
+   "train_loss": 3.7891054425920756,
+   "val_loss": 3.6939048767089844,
+   "val_perplexity": 40.20152284842055
+  },
+  {
+   "epoch": 3,
+   "train_loss": 3.757114628383092,
+   "val_loss": 3.688178777694702,
+   "val_perplexity": 39.97198275988662
+  }
+ ]
+}
